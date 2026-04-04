@@ -1,4 +1,4 @@
-import { SimpleForm } from '.';
+import { ValidatedForm } from '.';
 import z from 'zod';
 import type { DefaultValues } from 'react-hook-form';
 import {
@@ -27,14 +27,14 @@ export function createForm<TSchema extends z.ZodObject<Record<string, any>>>(
     defaultValues?: DefaultValues<z.input<TSchema>>;
     components?: Partial<FormComponents>; // add this
   }) => (
-    <SimpleForm
+    <ValidatedForm
       schema={schema as any}
       onSubmit={onSubmit}
       defaultValues={defaultValues}
       components={components}
     >
       {children}
-    </SimpleForm>
+    </ValidatedForm>
   );
   Form.displayName = 'Form';
 

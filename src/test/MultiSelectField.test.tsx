@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { MultiSelectField } from '../fields/MultiSelectField';
 
 const schema = z.object({
@@ -15,14 +15,14 @@ const options = [
 
 function renderField(props: Partial<Parameters<typeof MultiSelectField<typeof schema>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ tags: [] }}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ tags: [] }}>
       <MultiSelectField<typeof schema>
         name="tags"
         label="Tags"
         options={options}
         {...props}
       />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 
@@ -59,13 +59,13 @@ describe('MultiSelectField', () => {
 
   it('renders selected values as tags', () => {
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ tags: ['react', 'vue'] }}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ tags: ['react', 'vue'] }}>
         <MultiSelectField<typeof schema>
           name="tags"
           label="Tags"
           options={options}
         />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     expect(screen.getByText('React')).toBeInTheDocument();

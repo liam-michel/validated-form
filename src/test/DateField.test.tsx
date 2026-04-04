@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { DateField } from '../fields/DateField';
 
 const schema = z.object({
@@ -10,9 +10,9 @@ const schema = z.object({
 
 function renderField(props: Partial<Parameters<typeof DateField<typeof schema>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}}>
       <DateField<typeof schema> name="birthday" label="Birthday" {...props} />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 
@@ -44,13 +44,13 @@ describe('DateField', () => {
 
   it('displays formatted date when a default value is provided', () => {
     render(
-      <SimpleForm
+      <ValidatedForm
         schema={schema}
         onSubmit={async () => {}}
         defaultValues={{ birthday: new Date('2000-01-15') }}
       >
         <DateField<typeof schema> name="birthday" label="Birthday" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     expect(screen.getByText(/January 15/)).toBeInTheDocument();

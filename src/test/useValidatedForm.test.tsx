@@ -1,15 +1,15 @@
 import { renderHook, act } from '@testing-library/react';
 import { z } from 'zod';
-import { useSimpleForm } from '../hooks/useSimpleForm';
+import { useValidatedForm } from '../hooks/useValidatedForm';
 
 const schema = z.object({
   name: z.string().min(1, 'Name is required'),
   age: z.number().min(0),
 });
 
-describe('useSimpleForm', () => {
+describe('useValidatedForm', () => {
   it('returns a form instance', () => {
-    const { result } = renderHook(() => useSimpleForm({ schema }));
+    const { result } = renderHook(() => useValidatedForm({ schema }));
 
     expect(result.current).toBeDefined();
     expect(result.current.register).toBeDefined();
@@ -20,7 +20,7 @@ describe('useSimpleForm', () => {
 
   it('accepts defaultValues', () => {
     const { result } = renderHook(() =>
-      useSimpleForm({
+      useValidatedForm({
         schema,
         defaultValues: { name: 'Alice', age: 30 },
       }),
@@ -31,7 +31,7 @@ describe('useSimpleForm', () => {
 
   it('validates with zod schema on trigger', async () => {
     const { result } = renderHook(() =>
-      useSimpleForm({
+      useValidatedForm({
         schema,
         defaultValues: { name: '', age: 0 },
       }),
@@ -47,7 +47,7 @@ describe('useSimpleForm', () => {
 
   it('passes validation with valid data', async () => {
     const { result } = renderHook(() =>
-      useSimpleForm({
+      useValidatedForm({
         schema,
         defaultValues: { name: 'Alice', age: 25 },
       }),
@@ -62,7 +62,7 @@ describe('useSimpleForm', () => {
   });
 
   it('allows setting values programmatically', () => {
-    const { result } = renderHook(() => useSimpleForm({ schema }));
+    const { result } = renderHook(() => useValidatedForm({ schema }));
 
     act(() => {
       result.current.setValue('name', 'Bob');
@@ -73,7 +73,7 @@ describe('useSimpleForm', () => {
 
   it('allows resetting the form', () => {
     const { result } = renderHook(() =>
-      useSimpleForm({
+      useValidatedForm({
         schema,
         defaultValues: { name: 'Alice', age: 25 },
       }),

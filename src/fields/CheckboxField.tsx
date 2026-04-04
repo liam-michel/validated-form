@@ -1,4 +1,3 @@
-import React from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import type { UseFormReturn } from 'react-hook-form';
 import { z } from 'zod';
@@ -41,7 +40,12 @@ export function CheckboxField<
                 <Check className="h-3 w-3" />
               </CheckboxPrimitive.Indicator>
             </CheckboxPrimitive.Root>
-            <label htmlFor={name as string} className="text-sm font-medium leading-none">{label}</label>
+            <label
+              htmlFor={name as string}
+              className="text-sm font-medium leading-none"
+            >
+              {label}
+            </label>
           </div>
           {description && (
             <p className="text-sm text-muted-foreground">{description}</p>

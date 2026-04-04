@@ -11,7 +11,7 @@ export type BaseFieldProps = {
   showReset?: boolean;
 };
 
-export type SimpleFormProps<TInput extends FieldValues, TOutput, TSchema> = {
+export type ValidatedFormProps<TInput extends FieldValues, TOutput, TSchema> = {
   schema: TSchema;
   onSubmit: (data: TOutput) => Promise<void>;
   defaultValues?: DefaultValues<TInput>;

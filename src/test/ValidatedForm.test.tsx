@@ -1,19 +1,19 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { TextField } from '../fields/TextField';
 
 const schema = z.object({
   name: z.string().min(1, 'Name is required'),
 });
 
-describe('SimpleForm', () => {
+describe('ValidatedForm', () => {
   it('renders children', () => {
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}}>
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
     expect(screen.getByLabelText('Name')).toBeInTheDocument();
   });
@@ -23,9 +23,9 @@ describe('SimpleForm', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm schema={schema} onSubmit={onSubmit}>
+      <ValidatedForm schema={schema} onSubmit={onSubmit}>
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.type(screen.getByLabelText('Name'), 'John');
@@ -40,9 +40,9 @@ describe('SimpleForm', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}}>
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.click(screen.getByRole('button', { name: 'Submit' }));
@@ -58,14 +58,14 @@ describe('SimpleForm', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm
+      <ValidatedForm
         schema={schema}
         onSubmit={async () => {
           throw new Error('Server error');
         }}
       >
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.type(screen.getByLabelText('Name'), 'John');
@@ -78,13 +78,13 @@ describe('SimpleForm', () => {
 
   it('populates fields with defaultValues', () => {
     render(
-      <SimpleForm
+      <ValidatedForm
         schema={schema}
         onSubmit={async () => {}}
         defaultValues={{ name: 'Jane' }}
       >
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     expect(screen.getByLabelText('Name')).toHaveValue('Jane');
@@ -92,9 +92,9 @@ describe('SimpleForm', () => {
 
   it('hides submit button when hideSubmit is true', () => {
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}} hideSubmit>
+      <ValidatedForm schema={schema} onSubmit={async () => {}} hideSubmit>
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     expect(screen.queryByRole('button', { name: 'Submit' })).not.toBeInTheDocument();
@@ -102,9 +102,9 @@ describe('SimpleForm', () => {
 
   it('renders custom submit label', () => {
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}} submitLabel="Save">
+      <ValidatedForm schema={schema} onSubmit={async () => {}} submitLabel="Save">
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
@@ -112,7 +112,7 @@ describe('SimpleForm', () => {
 
   it('renders custom submit via renderSubmit', () => {
     render(
-      <SimpleForm
+      <ValidatedForm
         schema={schema}
         onSubmit={async () => {}}
         renderSubmit={({ isSubmitting }) => (
@@ -120,7 +120,7 @@ describe('SimpleForm', () => {
         )}
       >
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     expect(screen.getByRole('button', { name: 'Custom Save' })).toBeInTheDocument();
@@ -131,7 +131,7 @@ describe('SimpleForm', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm
+      <ValidatedForm
         schema={schema}
         onSubmit={async () => {
           throw new Error('Custom fail');
@@ -139,7 +139,7 @@ describe('SimpleForm', () => {
         renderError={(msg) => <div data-testid="custom-error">Error: {msg}</div>}
       >
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.type(screen.getByLabelText('Name'), 'John');
@@ -152,13 +152,13 @@ describe('SimpleForm', () => {
 
   it('supports children as render function', () => {
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}}>
         {(form) => (
           <div data-testid="render-child">
             {form.formState.isSubmitting ? 'loading' : 'ready'}
           </div>
         )}
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     expect(screen.getByTestId('render-child')).toHaveTextContent('ready');
@@ -168,14 +168,14 @@ describe('SimpleForm', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm
+      <ValidatedForm
         schema={schema}
         onSubmit={async () => {
           throw { data: { fieldErrors: { name: 'Name is already taken' } } };
         }}
       >
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.type(screen.getByLabelText('Name'), 'John');
@@ -190,14 +190,14 @@ describe('SimpleForm', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm
+      <ValidatedForm
         schema={schema}
         onSubmit={async () => {
           throw {};
         }}
       >
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.type(screen.getByLabelText('Name'), 'John');
@@ -216,9 +216,9 @@ describe('SimpleForm', () => {
     });
 
     render(
-      <SimpleForm schema={schema} onSubmit={() => submitPromise}>
+      <ValidatedForm schema={schema} onSubmit={() => submitPromise}>
         <TextField<typeof schema> name="name" label="Name" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.type(screen.getByLabelText('Name'), 'John');

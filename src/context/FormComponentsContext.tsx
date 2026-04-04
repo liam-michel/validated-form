@@ -6,7 +6,7 @@ const FormComponentsContext = React.createContext<FormComponents | null>(null);
 export function useFormComponents(): FormComponents {
   const ctx = React.useContext(FormComponentsContext);
   if (!ctx)
-    throw new Error('useFormComponents must be used inside a SimpleForm');
+    throw new Error('useFormComponents must be used inside a ValidatedForm');
   return ctx;
 }
 

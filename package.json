@@ -1,6 +1,6 @@
 {
-  "name": "@liam-michel/simple-form",
-  "version": "0.1.2",
+  "name": "@liam-michel/validated-form",
+  "version": "0.1.0",
   "description": "A type-safe form library built on React Hook Form and Zod",
   "license": "MIT",
   "type": "module",
@@ -9,11 +9,11 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/liam-michel/simple-form"
+    "url": "https://github.com/liam-michel/validated-form"
   },
-  "homepage": "https://github.com/liam-michel/simple-form#readme",
+  "homepage": "https://github.com/liam-michel/validated-form#readme",
   "bugs": {
-    "url": "https://github.com/liam-michel/simple-form/issues"
+    "url": "https://github.com/liam-michel/validated-form/issues"
   },
   "exports": {
     ".": {
@@ -49,7 +49,7 @@
     "react-dom": ">=17",
     "typescript": "^5",
     "react-hook-form": ">=7",
-    "zod": ">=3",
+    "zod": "^4.3.6",
     "@hookform/resolvers": ">=3",
     "@radix-ui/react-checkbox": ">=1",
     "@radix-ui/react-select": ">=1",

@@ -1,7 +1,11 @@
 /**
- * External form control example — using useSimpleForm for programmatic access
+ * External form control example — using useValidatedForm for programmatic access
  */
-import { SimpleForm, TextField, useSimpleForm } from '@liam-michel/simple-form';
+import {
+  ValidatedForm,
+  TextField,
+  useValidatedForm,
+} from '@liam-michel/validated-form';
 import { z } from 'zod';
 
 const searchSchema = z.object({
@@ -9,7 +13,7 @@ const searchSchema = z.object({
 });
 
 export function SearchForm() {
-  const form = useSimpleForm({
+  const form = useValidatedForm({
     schema: searchSchema,
     defaultValues: { query: '' },
   });
@@ -21,7 +25,7 @@ export function SearchForm() {
     <div>
       <p>Current query: {query || '(empty)'}</p>
 
-      <SimpleForm
+      <ValidatedForm
         schema={searchSchema}
         form={form}
         onSubmit={async (data) => {
@@ -38,8 +42,12 @@ export function SearchForm() {
           </div>
         )}
       >
-        <TextField<typeof searchSchema> name="query" label="Search" placeholder="Type something..." />
-      </SimpleForm>
+        <TextField<typeof searchSchema>
+          name="query"
+          label="Search"
+          placeholder="Type something..."
+        />
+      </ValidatedForm>
     </div>
   );
 }

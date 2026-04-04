@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@liam-michel/simple-form': path.resolve(__dirname, '../../src/index.ts'),
+      '@liam-michel/validated-form': path.resolve(__dirname, '../../src/index.ts'),
     },
   },
 });
