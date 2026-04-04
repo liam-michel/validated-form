@@ -1,0 +1,39 @@
+{
+  "name": "@liam-michel/simple-form",
+  "version": "0.1.0",
+  "description": "A type-safe form library built on React Hook Form and Zod",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17",
+    "typescript": "^5",
+    "react-hook-form": ">=7",
+    "zod": ">=3",
+    "@hookform/resolvers": ">=3",
+    "@radix-ui/react-checkbox": ">=1",
+    "@radix-ui/react-select": ">=1",
+    "@radix-ui/react-slider": ">=1",
+    "@radix-ui/react-popover": ">=1",
+    "cmdk": ">=1",
+    "react-day-picker": ">=8",
+    "lucide-react": ">=0.400.0",
+    "tailwind-merge": ">=2",
+    "clsx": ">=2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.14",
+    "react": "^19.2.4",
+    "tsup": "^8.5.1"
+  }
+}
