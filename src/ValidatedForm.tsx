@@ -1,14 +1,9 @@
 import { useForm, FormProvider } from 'react-hook-form';
-import type { FieldValues } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import type { ValidatedFormProps } from './types';
+import type { SchemaInput, ValidatedFormProps, SchemaOutput } from './types';
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
+import type { StandardSchemaV1 } from '@standard-schema/spec';
 
-export function ValidatedForm<
-  TSchema extends z.ZodType<FieldValues, FieldValues>,
-  TInput extends FieldValues = z.input<TSchema> & FieldValues,
-  TOutput extends FieldValues = z.output<TSchema> & FieldValues,
->({
+export function ValidatedForm<TSchema extends StandardSchemaV1<any, any>>({
   children,
   schema,
   onSubmit,
@@ -18,9 +13,12 @@ export function ValidatedForm<
   hideSubmit,
   renderSubmit,
   renderError,
-}: ValidatedFormProps<TInput, TOutput, TSchema>) {
+}: ValidatedFormProps<TSchema>) {
+  type TInput = SchemaInput<TSchema>;
+  type TOutput = SchemaOutput<TSchema>;
+
   const internalForm = useForm<TInput, any, TOutput>({
-    resolver: zodResolver(schema as any),
+    resolver: standardSchemaResolver(schema) as any,
     defaultValues,
   });
 
