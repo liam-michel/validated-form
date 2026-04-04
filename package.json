@@ -2,17 +2,46 @@
   "name": "@liam-michel/simple-form",
   "version": "0.1.0",
   "description": "A type-safe form library built on React Hook Form and Zod",
+  "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liam-michel/simple-form"
+  },
+  "homepage": "https://github.com/liam-michel/simple-form#readme",
+  "bugs": {
+    "url": "https://github.com/liam-michel/simple-form/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.js"
+    }
+  },
   "files": [
     "dist"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "react",
+    "form",
+    "zod",
+    "react-hook-form",
+    "type-safe",
+    "validation",
+    "radix-ui",
+    "typescript"
   ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "test": "vitest"
+    "test": "vitest run",
+    "demo": "npm run --prefix examples/demo dev",
+    "prepublishOnly": "npm run build && npm run test"
   },
   "peerDependencies": {
     "react": ">=17",
@@ -27,6 +56,7 @@
     "@radix-ui/react-popover": ">=1",
     "cmdk": ">=1",
     "react-day-picker": ">=8",
+    "date-fns": ">=3",
     "lucide-react": ">=0.400.0",
     "tailwind-merge": ">=2",
     "clsx": ">=2"
@@ -39,6 +69,7 @@
     "@types/react": "^19.2.14",
     "jsdom": "^29.0.1",
     "react": "^19.2.4",
+    "react-dom": "^19.2.4",
     "tsup": "^8.5.1",
     "vitest": "^4.1.2"
   }
