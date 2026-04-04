@@ -13,6 +13,7 @@ import {
 } from './fields';
 import type { SelectFieldsOf } from '.';
 import type { FormComponents } from './types';
+import type { StandardSchemaV1 } from '@standard-schema/spec';
 export function createForm<TSchema extends z.ZodObject<Record<string, any>>>(
   schema: TSchema,
 ) {
@@ -25,12 +26,17 @@ export function createForm<TSchema extends z.ZodObject<Record<string, any>>>(
     children: React.ReactNode;
     onSubmit: (data: z.output<TSchema>) => Promise<void>;
     defaultValues?: DefaultValues<z.input<TSchema>>;
-    components?: Partial<FormComponents>; // add this
+    components?: Partial<FormComponents>;
   }) => (
     <ValidatedForm
-      schema={schema as any}
-      onSubmit={onSubmit}
-      defaultValues={defaultValues}
+      schema={
+        schema as unknown as StandardSchemaV1<
+          z.input<TSchema>,
+          z.output<TSchema>
+        >
+      }
+      onSubmit={onSubmit as any}
+      defaultValues={defaultValues as any}
       components={components}
     >
       {children}

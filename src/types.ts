@@ -1,6 +1,6 @@
 import type { DefaultValues } from 'react-hook-form';
-import type { FieldValues } from 'react-hook-form';
 import type { UseFormReturn } from 'react-hook-form';
+import type { StandardSchemaV1 } from '@standard-schema/spec';
 import z from 'zod';
 export type BaseFieldProps = {
   label: string;
@@ -10,25 +10,38 @@ export type BaseFieldProps = {
   className?: string;
   showReset?: boolean;
 };
+export type SchemaInput<T extends StandardSchemaV1<any, any>> =
+  T extends StandardSchemaV1<infer I, any> ? I : never;
 
-export type ValidatedFormProps<TInput extends FieldValues, TOutput, TSchema> = {
+export type SchemaOutput<T extends StandardSchemaV1<any, any>> =
+  T extends StandardSchemaV1<any, infer O> ? O : never;
+
+export type ValidatedFormProps<TSchema extends StandardSchemaV1<any, any>> = {
   schema: TSchema;
-  onSubmit: (data: TOutput) => Promise<void>;
-  defaultValues?: DefaultValues<TInput>;
+
+  onSubmit: (data: SchemaOutput<TSchema>) => Promise<void>;
+
+  defaultValues?: DefaultValues<SchemaInput<TSchema>>;
+
   children:
     | React.ReactNode
-    | ((form: UseFormReturn<TInput, any, TOutput>) => React.ReactNode);
-  form?: UseFormReturn<TInput, any, TOutput>;
+    | ((
+        form: UseFormReturn<SchemaInput<TSchema>, any, SchemaOutput<TSchema>>,
+      ) => React.ReactNode);
+
+  form?: UseFormReturn<SchemaInput<TSchema>, any, SchemaOutput<TSchema>>;
+  components?: Partial<FormComponents>;
+
   submitLabel?: string;
   hideSubmit?: boolean;
+
   renderSubmit?: (state: {
     isSubmitting: boolean;
     reset: () => void;
   }) => React.ReactNode;
-  renderError?: (message: string) => React.ReactNode;
-  components?: Partial<FormComponents>;
-};
 
+  renderError?: (message: string) => React.ReactNode;
+};
 export type FormComponents = {
   Input: React.ComponentType<React.InputHTMLAttributes<HTMLInputElement>>;
   Textarea: React.ComponentType<
@@ -94,4 +107,3 @@ export type SelectFieldsOf<TSchema extends z.ZodObject<Record<string, any>>> = {
     ? K
     : never;
 }[keyof TSchema['shape']];
-

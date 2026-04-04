@@ -1,12 +1,17 @@
 /**
  * Basic usage example — individual field components with ValidatedForm
  */
-import { ValidatedForm, TextField, NumberField, CheckboxField } from '@liam-michel/validated-form';
+import {
+  ValidatedForm,
+  TextField,
+  NumberField,
+  CheckboxField,
+} from '@liam-michel/validated-form';
 import { z } from 'zod';
 
 const signupSchema = z.object({
   name: z.string().min(1, 'Name is required'),
-  email: z.string().email('Please enter a valid email'),
+  email: z.email('Please enter a valid email'),
   age: z.number().min(18, 'Must be at least 18'),
   acceptTerms: z.boolean().refine((v) => v, 'You must accept the terms'),
 });
@@ -25,10 +30,22 @@ export function SignupForm() {
       }}
       submitLabel="Sign Up"
     >
-      <TextField<typeof signupSchema> name="name" label="Full Name" placeholder="Jane Doe" />
-      <TextField<typeof signupSchema> name="email" label="Email" type="email" placeholder="jane@example.com" />
+      <TextField<typeof signupSchema>
+        name="name"
+        label="Full Name"
+        placeholder="Jane Doe"
+      />
+      <TextField<typeof signupSchema>
+        name="email"
+        label="Email"
+        type="email"
+        placeholder="jane@example.com"
+      />
       <NumberField<typeof signupSchema> name="age" label="Age" />
-      <CheckboxField<typeof signupSchema> name="acceptTerms" label="I accept the terms and conditions" />
+      <CheckboxField<typeof signupSchema>
+        name="acceptTerms"
+        label="I accept the terms and conditions"
+      />
     </ValidatedForm>
   );
 }
