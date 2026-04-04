@@ -39,9 +39,10 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
+    "lint": "eslint .",
     "test": "vitest run",
     "demo": "npm run --prefix examples/demo dev",
-    "prepublishOnly": "npm run build && npm run test"
+    "prepublishOnly": "npm run lint && npm run build && npm run test"
   },
   "peerDependencies": {
     "react": ">=17",
@@ -62,15 +63,19 @@
     "clsx": ">=2"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
     "@types/bun": "latest",
     "@types/react": "^19.2.14",
+    "eslint": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
     "jsdom": "^29.0.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "tsup": "^8.5.1",
+    "typescript-eslint": "^8.58.0",
     "vitest": "^4.1.2"
   }
 }

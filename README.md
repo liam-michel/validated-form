@@ -1,7 +1,10 @@
 # @liam-michel/simple-form
 
+[![CI](https://github.com/liam-michel/simple-form/actions/workflows/ci.yml/badge.svg)](https://github.com/liam-michel/simple-form/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![npm version](https://img.shields.io/npm/v/@liam-michel/simple-form)](https://www.npmjs.com/package/@liam-michel/simple-form)
 [![npm downloads](https://img.shields.io/npm/dm/@liam-michel/simple-form)](https://www.npmjs.com/package/@liam-michel/simple-form)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org/)
 
 A type-safe, schema-driven form library for React. Define a [Zod](https://zod.dev) schema and get validated, fully-typed form fields out of the box — built on [React Hook Form](https://react-hook-form.com) and [Radix UI](https://www.radix-ui.com).
 

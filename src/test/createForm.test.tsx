@@ -11,8 +11,7 @@ const schema = z.object({
   color: z.enum(['red', 'green', 'blue']),
 });
 
-const { Form, TextField, TextAreaField, NumberField, CheckboxField, SelectField } =
-  createForm(schema);
+const { Form, TextField, TextAreaField } = createForm(schema);
 
 describe('createForm', () => {
   it('returns all expected component keys', () => {
