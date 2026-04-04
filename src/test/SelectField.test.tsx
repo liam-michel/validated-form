@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { SelectField } from '../fields/SelectField';
 
 const schema = z.object({
@@ -16,14 +16,14 @@ const options = [
 
 function renderField(props: Partial<Parameters<typeof SelectField<typeof schema, 'color'>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}}>
       <SelectField<typeof schema, 'color'>
         name="color"
         label="Color"
         options={options}
         {...props}
       />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 

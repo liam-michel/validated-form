@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { TextAreaField } from '../fields/TextAreaField';
 
 const schema = z.object({
@@ -10,9 +10,9 @@ const schema = z.object({
 
 function renderField(props: Partial<Parameters<typeof TextAreaField<typeof schema>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ bio: '' }}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ bio: '' }}>
       <TextAreaField<typeof schema> name="bio" label="Bio" {...props} />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 
@@ -70,9 +70,9 @@ describe('TextAreaField', () => {
   it('resets field value when reset is clicked', async () => {
     const user = userEvent.setup();
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ bio: 'Original' }}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ bio: 'Original' }}>
         <TextAreaField<typeof schema> name="bio" label="Bio" showReset />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.clear(screen.getByLabelText('Bio'));

@@ -2,12 +2,12 @@ import { useForm, FormProvider } from 'react-hook-form';
 import type { FieldValues } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import type { SimpleFormProps } from './types';
+import type { ValidatedFormProps } from './types';
 
-export function SimpleForm<
-  TInput extends FieldValues,
-  TOutput extends FieldValues,
-  TSchema extends z.ZodType<TOutput, TInput>,
+export function ValidatedForm<
+  TSchema extends z.ZodType<FieldValues, FieldValues>,
+  TInput extends FieldValues = z.input<TSchema> & FieldValues,
+  TOutput extends FieldValues = z.output<TSchema> & FieldValues,
 >({
   children,
   schema,
@@ -18,7 +18,7 @@ export function SimpleForm<
   hideSubmit,
   renderSubmit,
   renderError,
-}: SimpleFormProps<TInput, TOutput, TSchema>) {
+}: ValidatedFormProps<TInput, TOutput, TSchema>) {
   const internalForm = useForm<TInput, any, TOutput>({
     resolver: zodResolver(schema as any),
     defaultValues,

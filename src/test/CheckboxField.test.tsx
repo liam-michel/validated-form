@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { CheckboxField } from '../fields/CheckboxField';
 
 const schema = z.object({
@@ -10,9 +10,9 @@ const schema = z.object({
 
 function renderField(props: Partial<Parameters<typeof CheckboxField<typeof schema>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ agree: false }}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ agree: false }}>
       <CheckboxField<typeof schema> name="agree" label="I agree" {...props} />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 
@@ -40,9 +40,9 @@ describe('CheckboxField', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm schema={schema} onSubmit={onSubmit} defaultValues={{ agree: false }}>
+      <ValidatedForm schema={schema} onSubmit={onSubmit} defaultValues={{ agree: false }}>
         <CheckboxField<typeof schema> name="agree" label="I agree" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.click(screen.getByRole('checkbox'));

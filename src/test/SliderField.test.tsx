@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { SliderField } from '../fields/SliderField';
 
 const schema = z.object({
@@ -9,9 +9,9 @@ const schema = z.object({
 
 function renderField(props: Partial<Parameters<typeof SliderField<typeof schema>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ volume: 50 }}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ volume: 50 }}>
       <SliderField<typeof schema> name="volume" label="Volume" {...props} />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 
@@ -48,9 +48,9 @@ describe('SliderField', () => {
 
   it('uses min value when no default is provided', () => {
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}}>
         <SliderField<typeof schema> name="volume" label="Volume" min={10} max={100} />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
     expect(screen.getByText('10')).toBeInTheDocument();
   });

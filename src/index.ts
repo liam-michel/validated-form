@@ -1,6 +1,6 @@
-export { SimpleForm } from './SimpleForm';
+export { ValidatedForm } from './ValidatedForm';
 export { createForm } from './createForm';
-export { useSimpleForm } from './hooks/useSimpleForm';
+export { useValidatedForm } from './hooks/useValidatedForm';
 
 export {
   TextField,

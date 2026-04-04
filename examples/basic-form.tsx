@@ -1,7 +1,7 @@
 /**
- * Basic usage example — individual field components with SimpleForm
+ * Basic usage example — individual field components with ValidatedForm
  */
-import { SimpleForm, TextField, NumberField, CheckboxField } from '@liam-michel/simple-form';
+import { ValidatedForm, TextField, NumberField, CheckboxField } from '@liam-michel/validated-form';
 import { z } from 'zod';
 
 const signupSchema = z.object({
@@ -13,7 +13,7 @@ const signupSchema = z.object({
 
 export function SignupForm() {
   return (
-    <SimpleForm
+    <ValidatedForm
       schema={signupSchema}
       defaultValues={{ name: '', email: '', age: 0, acceptTerms: false }}
       onSubmit={async (data) => {
@@ -29,6 +29,6 @@ export function SignupForm() {
       <TextField<typeof signupSchema> name="email" label="Email" type="email" placeholder="jane@example.com" />
       <NumberField<typeof signupSchema> name="age" label="Age" />
       <CheckboxField<typeof signupSchema> name="acceptTerms" label="I accept the terms and conditions" />
-    </SimpleForm>
+    </ValidatedForm>
   );
 }

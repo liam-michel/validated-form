@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { TextField } from '../fields/TextField';
 
 const schema = z.object({
@@ -11,9 +11,9 @@ const schema = z.object({
 
 function renderField(props: Partial<Parameters<typeof TextField<typeof schema>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ name: '', email: '' }}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ name: '', email: '' }}>
       <TextField<typeof schema> name="name" label="Name" {...props} />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 
@@ -49,9 +49,9 @@ describe('TextField', () => {
   it('shows validation error on submit', async () => {
     const user = userEvent.setup();
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}}>
         <TextField<typeof schema> name="email" label="Email" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     // Type an invalid email
@@ -81,9 +81,9 @@ describe('TextField', () => {
   it('resets field value when reset is clicked', async () => {
     const user = userEvent.setup();
     render(
-      <SimpleForm schema={schema} onSubmit={async () => {}} defaultValues={{ name: 'Initial', email: '' }}>
+      <ValidatedForm schema={schema} onSubmit={async () => {}} defaultValues={{ name: 'Initial', email: '' }}>
         <TextField<typeof schema> name="name" label="Name" showReset />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.clear(screen.getByLabelText('Name'));

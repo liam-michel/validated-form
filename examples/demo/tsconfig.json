@@ -6,7 +6,10 @@
     "jsx": "react-jsx",
     "strict": true,
     "esModuleInterop": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "@liam-michel/validated-form": ["../../src/index.ts"]
+    }
   },
   "include": ["src"]
 }

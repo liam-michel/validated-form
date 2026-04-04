@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { z } from 'zod';
-import { SimpleForm } from '../SimpleForm';
+import { ValidatedForm } from '../ValidatedForm';
 import { NumberField } from '../fields/NumberField';
 
 const schema = z.object({
@@ -10,9 +10,9 @@ const schema = z.object({
 
 function renderField(props: Partial<Parameters<typeof NumberField<typeof schema>>[0]> = {}) {
   return render(
-    <SimpleForm schema={schema} onSubmit={async () => {}}>
+    <ValidatedForm schema={schema} onSubmit={async () => {}}>
       <NumberField<typeof schema> name="age" label="Age" {...props} />
-    </SimpleForm>,
+    </ValidatedForm>,
   );
 }
 
@@ -47,9 +47,9 @@ describe('NumberField', () => {
     const user = userEvent.setup();
 
     render(
-      <SimpleForm schema={schema} onSubmit={onSubmit}>
+      <ValidatedForm schema={schema} onSubmit={onSubmit}>
         <NumberField<typeof schema> name="age" label="Age" />
-      </SimpleForm>,
+      </ValidatedForm>,
     );
 
     await user.type(screen.getByLabelText('Age'), '25');

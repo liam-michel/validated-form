@@ -1,7 +1,7 @@
 /**
  * createForm example — schema-bound factory for cleaner usage without manual generics
  */
-import { createForm } from '@liam-michel/simple-form';
+import { createForm } from '@liam-michel/validated-form';
 import { z } from 'zod';
 
 const profileSchema = z.object({

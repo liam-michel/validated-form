@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { DefaultValues, FieldValues } from 'react-hook-form';
 import type { z } from 'zod';
 
-export function useSimpleForm<TSchema extends z.ZodType<any, FieldValues>>({
+export function useValidatedForm<TSchema extends z.ZodType<any, FieldValues>>({
   schema,
   defaultValues,
 }: {
