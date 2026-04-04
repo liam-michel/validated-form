@@ -33,7 +33,7 @@ export function DateField<TSchema extends z.ZodObject<Record<string, any>>>({
         return (
           <div className={cn('space-y-2', className)}>
             <div className="flex items-center justify-between">
-              <label className="text-sm font-medium leading-none">
+              <label htmlFor={name as string} className="text-sm font-medium leading-none">
                 {label}
               </label>
               {showReset && (

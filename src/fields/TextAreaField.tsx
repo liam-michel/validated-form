@@ -30,7 +30,7 @@ export function TextAreaField<
       render={({ field, fieldState }) => (
         <div className={cn('space-y-2', className)}>
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium leading-none">{label}</label>
+            <label htmlFor={name as string} className="text-sm font-medium leading-none">{label}</label>
             {showReset && (
               <button
                 type="button"
@@ -43,6 +43,7 @@ export function TextAreaField<
           </div>
           <textarea
             {...field}
+            id={name as string}
             value={(field.value as string) ?? ''}
             placeholder={placeholder}
             disabled={disabled}

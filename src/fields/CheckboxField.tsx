@@ -31,6 +31,7 @@ export function CheckboxField<
         <div className={cn('space-y-2', className)}>
           <div className="flex items-center gap-3">
             <CheckboxPrimitive.Root
+              id={name as string}
               checked={!!field.value}
               onCheckedChange={(checked) => field.onChange(checked)}
               disabled={disabled}
@@ -40,7 +41,7 @@ export function CheckboxField<
                 <Check className="h-3 w-3" />
               </CheckboxPrimitive.Indicator>
             </CheckboxPrimitive.Root>
-            <label className="text-sm font-medium leading-none">{label}</label>
+            <label htmlFor={name as string} className="text-sm font-medium leading-none">{label}</label>
           </div>
           {description && (
             <p className="text-sm text-muted-foreground">{description}</p>

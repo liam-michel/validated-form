@@ -38,7 +38,7 @@ export function SelectField<
       render={({ field, fieldState }) => (
         <div className={cn('space-y-2', className)}>
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium leading-none">{label}</label>
+            <label htmlFor={name as string} className="text-sm font-medium leading-none">{label}</label>
             {showReset && (
               <button
                 type="button"
